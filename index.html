@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ HostelFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gradient-bg">
+        <div class="glass-container">
+            
+            <header>
+                <div class="logo">
+                    <i class="fas fa-ghost"></i>
+                    <h1>Hostel<span>Flow</span></h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <span id="totalStudents">0</span>
+                        <small>Total Residents</small>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-door-open"></i>
+                        <span id="availableRooms">0</span>
+                        <small>Available Rooms</small>
+                    </div>
+                </div>
+            </header>
+
+            
+            <div class="form-card">
+                <h2><i class="fas fa-plus-circle"></i> Add New Resident</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-door-closed"></i>
+                            <input type="text" id="roomNo" placeholder="Room Number" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-credit-card"></i>
+                            <select id="feeStatus">
+                                <option value="Paid">Paid 💰</option>
+                                <option value="Pending">Pending ⏳</option>
+                                <option value="Overdue">Overdue ⚠️</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Add Resident
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            
+            <div class="table-container">
+                <h2><i class="fas fa-list"></i> Current Residents</h2>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name or room...">
+                </div>
+                <div class="table-wrapper">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Room</th>
+                                <th>Phone</th>
+                                <th>Check-In</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="editModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-edit"></i> Edit Resident</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="editName" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-door-closed"></i>
+                    <input type="text" id="editRoomNo" placeholder="Room Number" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="editPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" id="editCheckIn" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-credit-card"></i>
+                    <select id="editFeeStatus">
+                        <option value="Paid">Paid 💰</option>
+                        <option value="Pending">Pending ⏳</option>
+                        <option value="Overdue">Overdue ⚠️</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Update Resident</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
